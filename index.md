@@ -159,6 +159,53 @@ Olson, E. (2002). *Selasphorus platycercus* (broad-tailed hummingbird). Animal D
 
 ScienceDaily. (2012, June 1). Hummingbirds' 22-million-year-old history of remarkable change is far from complete. [https://www.sciencedaily.com/releases/2012/06/120601231752.htm](https://www.sciencedaily.com/releases/2012/06/120601231752.htm)
 
+
+
+
+---
+
+## Burned and Bouncing Back: Vegetation After the 416 Fire
+
+### Research Question
+
+How did vegetation greenness change inside the 2018 416 Fire burn scar north of Durango, Colorado, and how quickly did it recover compared with the surrounding unburned landscape?
+
+The 416 Fire started on June 1, 2018, about 10 miles north of Durango in the San Juan National Forest. It burned roughly 54,000 acres before it was contained on July 31, 2018. Having grown up in Durango, I wanted to see what the burn scar looks like from space and whether the forest is coming back.
+
+### Data and Methods
+
+- **Vegetation:** MODIS NDVI (MOD13Q1, 250 m, 16-day composites) for July 2015–2021, downloaded through NASA's AppEEARS API using `earthpy`
+- **Fire boundary:** final 416 Fire perimeter from the National Interagency Fire Center (NIFC) InterAgencyFirePerimeterHistory dataset
+
+NDVI (Normalized Difference Vegetation Index) measures how green and photosynthetically active vegetation is, using red and near-infrared light. I used July data because that is when vegetation in the San Juans is at its peak.
+
+I compared mean July NDVI before the fire (2015–2017) with after the fire (2019–2021), leaving out 2018 because the fire was burning during that July. To separate the effect of the fire from year-to-year weather, I also compared NDVI **inside** the fire perimeter with the unburned land **outside** it.
+
+### Change in July NDVI, Before vs. After the Fire
+
+<embed type="text/html" src="img/416_ndvi_change_map.html" width="700" height="550">
+
+This map shows the change in mean July NDVI from before the fire (2015–2017) to after it (2019–2021). Pink areas lost greenness and green areas gained it. The black outline is the 2018 fire perimeter. The largest losses are concentrated inside the perimeter, while the surrounding landscape changed much less, showing that the decline is tied to the fire rather than a regional dry period.
+
+### NDVI Inside vs. Outside the Burn Scar Over Time
+
+<embed type="text/html" src="img/416_ndvi_difference_timeseries.html" width="700" height="450">
+
+This plot shows mean July NDVI inside the fire perimeter minus mean July NDVI outside it, for each year from 2015 to 2021. Before the fire, the burn area was consistently greener than its surroundings (about +0.05 to +0.08). In 2018, mean July NDVI inside the perimeter dropped by about a third (0.78 to 0.51), and the difference fell to about -0.17. Over the next three years the gap narrowed, and by 2021 the burned area was almost even with its surroundings (-0.004).
+
+### Interpretation
+
+The quick rebound in NDVI most likely reflects grasses, shrubs, and resprouting aspen filling in the burn scar, not a recovered forest. NDVI measures greenness, not tree cover, and mature conifer forest takes decades to grow back. The 416 burn scar is green again, but it is not a forest again yet.
+
+**Limitations:** MODIS pixels are 250 m across, so many of them mix burned and unburned ground. The "outside" area is a simple box around the fire and may include other disturbances. And three years of post-fire data only show early recovery. Higher-resolution imagery (Landsat or Sentinel-2) and a longer time series would give a clearer picture.
+
+[View the code](416_fire_ndvi.ipynb)
+
+### Sources
+
+- Didan, K. (2021). *MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V061* (MOD13Q1). NASA EOSDIS Land Processes DAAC. Accessed via AppEEARS: https://appeears.earthdatacloud.nasa.gov/
+- National Interagency Fire Center. *InterAgencyFirePerimeterHistory All Years View*. https://data-nifc.opendata.arcgis.com/
+
   
 
 
