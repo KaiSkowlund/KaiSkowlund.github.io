@@ -183,7 +183,7 @@ I compared mean July NDVI before the fire (2015–2017) with after the fire (201
 
 ### Change in July NDVI, Before vs. After the Fire
 
-<embed type="text/html" src="img/416_ndvi_change_map.html" width="800" height="650">
+<embed type="text/html" src="img/416_ndvi_change_map.html" width="900" height="750">
 
 This map shows the change in mean July NDVI from before the fire (2015–2017) to after it (2019–2021). Pink areas lost greenness and green areas gained it. The black outline is the 2018 fire perimeter. The largest losses are concentrated inside the perimeter, while the surrounding landscape changed much less, showing that the decline is tied to the fire rather than a regional dry period.
 
