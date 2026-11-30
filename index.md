@@ -174,12 +174,12 @@ The 416 Fire started on June 1, 2018, about 10 miles north of Durango in the San
 
 ### Data and Methods
 
-- **Vegetation:** MODIS NDVI (MOD13Q1, 250 m, 16-day composites) for July 2015–2021, downloaded through NASA's AppEEARS API using `earthpy`
-- **Fire boundary:** final 416 Fire perimeter from the National Interagency Fire Center (NIFC) InterAgencyFirePerimeterHistory dataset
+- **Vegetation:** MODIS NDVI (250 m) for July 2015–2021, downloaded via NASA's AppEEARS API 
+- **Fire boundary:** 416 Fire perimeter from the National Interagency Fire Center (NIFC) InterAgencyFirePerimeterHistory dataset
 
 NDVI (Normalized Difference Vegetation Index) measures how green and photosynthetically active vegetation is, using red and near-infrared light. I used July data because that is when vegetation in the San Juans is at its peak.
 
-I compared mean July NDVI before the fire (2015–2017) with after the fire (2019–2021), leaving out 2018 because the fire was burning during that July. To separate the effect of the fire from year-to-year weather, I also compared NDVI **inside** the fire perimeter with the unburned land **outside** it.
+I compared mean July NDVI before the fire (2015–2017) with after the fire (2019–2021), leaving out 2018 because the fire was burning during that July. To distinguish the effect of the fire from year-to-year weather, I also compared NDVI inside the fire perimeter with the unburned land outside.
 
 ### Change in July NDVI, Before vs. After the Fire
 
@@ -191,15 +191,13 @@ This map shows the change in mean July NDVI from before the fire (2015–2017) t
 
 <embed type="text/html" src="img/416_ndvi_difference_timeseries.html" width="700" height="450">
 
-This plot shows mean July NDVI inside the fire perimeter minus mean July NDVI outside it, for each year from 2015 to 2021. Before the fire, the burn area was consistently greener than its surroundings (about +0.05 to +0.08). In 2018, mean July NDVI inside the perimeter dropped by about a third (0.78 to 0.51), and the difference fell to about -0.17. Over the next three years the gap narrowed, and by 2021 the burned area was almost even with its surroundings (-0.004).
+This plot shows mean July NDVI inside the fire perimeter minus mean July NDVI outside it, for each year from 2015 to 2021. Before the fire, the burn area was consistently greener than its surroundings (about +0.05 to +0.08). In 2018, mean July NDVI inside the perimeter dropped by about a third (0.8 to 0.5), and the difference fell to about -0.17. Over the next three years the gap narrowed, and by 2021 the burned area was almost even with its surroundings.
 
 ### Interpretation
 
-The quick rebound in NDVI most likely reflects grasses, shrubs, and resprouting aspen filling in the burn scar, not a recovered forest. NDVI measures greenness, not tree cover, and mature conifer forest takes decades to grow back. The 416 burn scar is green again, but it is not a forest again yet.
+The quick rebound in NDVI most likely reflects grasses, shrubs, and aspen trees filling in the burn scar, not necessarily a recovered forest. Vegetation that bounces back quickly, would have a positive impact on NDVI.  NDVI measures greenness, not tree cover, and mature conifer forest takes decades to grow back. The 416 burn area is green again, but it will take a long period of time before the forest is restored. 
 
-**Limitations:** MODIS pixels are 250 m across, so many of them mix burned and unburned ground. The "outside" area is a simple box around the fire and may include other disturbances. And three years of post-fire data only show early recovery. Higher-resolution imagery (Landsat or Sentinel-2) and a longer time series would give a clearer picture.
-
-[View the code](416_fire_ndvi.ipynb)
+**Limitations:** MODIS pixels are 250m, so many of the pixels near the boundary of the burn scar mix burned and unburned ground. A higher resolution NDVI, from a higher resolution satellite, such as Landsat or Sentinel 1-2 could provide a NDVI with resolutions between 10m and 30m, which would be more accurate in distinguishing the area inside and outside the burn scar. A longer time series could also give a clearer picture of changes in vegetation. 
 
 ### Sources
 
