@@ -164,13 +164,13 @@ ScienceDaily. (2012, June 1). Hummingbirds' 22-million-year-old history of remar
 
 ---
 
-## Burned and Bouncing Back: Vegetation After the 416 Fire
+## Vegetation Recovery After the 416 Fire
 
 ### Research Question
 
 How did vegetation greenness change inside the 2018 416 Fire burn scar north of Durango, Colorado, and how quickly did it recover compared with the surrounding unburned landscape?
 
-The 416 Fire started on June 1, 2018, about 10 miles north of Durango in the San Juan National Forest. It burned roughly 54,000 acres before it was contained on July 31, 2018. Having grown up in Durango, I wanted to see what the burn scar looks like from space and whether the forest is coming back.
+The 416 Fire started on June 1, 2018, about 10 miles north of Durango in the San Juan National Forest. It burned roughly 54,000 acres before it was contained on July 31, 2018. Having grown up in Durango, I wanted to see how the forest has been recovering and the vegetation changes that have happened since 2018.  
 
 ### Data and Methods
 
@@ -185,7 +185,7 @@ I compared mean July NDVI before the fire (2015–2017) with after the fire (201
 
 <embed type="text/html" src="img/416_ndvi_change_map.html" width="900" height="750">
 
-This map shows the change in mean July NDVI from before the fire (2015–2017) to after it (2019–2021). Pink areas lost greenness and green areas gained it. The black outline is the 2018 fire perimeter. The largest losses are concentrated inside the perimeter, while the surrounding landscape changed much less, showing that the decline is tied to the fire rather than a regional dry period.
+This map shows the change in mean July NDVI from before the fire (2015–2017) to after it (2019–2021). Pink areas lost greenness and green areas gained it. The black outline is the 2018 fire perimeter. The largest losses are concentrated inside the perimeter, while the surrounding landscape's vegetation changed much less. This indicates the decline in vegetation is realated to the burn, rather than a regional dry period, or other factors. 
 
 ### NDVI Inside vs. Outside the Burn Scar Over Time
 
@@ -197,7 +197,7 @@ This plot shows mean July NDVI inside the fire perimeter minus mean July NDVI ou
 
 The quick rebound in NDVI most likely reflects grasses, shrubs, and aspen trees filling in the burn scar, not necessarily a recovered forest. Vegetation that bounces back quickly, would have a positive impact on NDVI.  NDVI measures greenness, not tree cover, and mature conifer forest takes decades to grow back. The 416 burn area is green again, but it will take a long period of time before the forest is restored. 
 
-**Limitations:** MODIS pixels are 250m, so many of the pixels near the boundary of the burn scar mix burned and unburned ground. A higher resolution NDVI, from a higher resolution satellite, such as Landsat or Sentinel 1-2 could provide a NDVI with resolutions between 10m and 30m, which would be more accurate in distinguishing the area inside and outside the burn scar. A longer time series could also give a clearer picture of changes in vegetation. 
+**Limitations:** MODIS pixels are 250m, so many of the pixels near the boundary of the burn scar mix burned and unburned ground. A higher resolution NDVI, from a higher resolution satellite, such as Landsat or Sentinel 2 could provide a NDVI with resolutions between 10m and 30m, which would be more accurate in distinguishing the area inside and outside the burn scar. A longer time series could also give a clearer picture of changes in vegetation. 
 
 ### Sources
 
