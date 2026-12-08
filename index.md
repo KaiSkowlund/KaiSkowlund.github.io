@@ -205,7 +205,122 @@ The quick rebound in NDVI most likely reflects grasses, shrubs, and aspen trees 
 - National Interagency Fire Center. *InterAgencyFirePerimeterHistory All Years View*. https://data-nifc.opendata.arcgis.com/
 
   
+---
 
+## Project: Can Satellites See the Spruce Beetle Outbreak?
+
+### Background and Motivation
+
+[2–3 sentences: the spruce beetle outbreak in Colorado's subalpine forests since the early 2000s; drought as the trigger (Hart et al., 2014; Hart et al., 2017).]
+
+[2–3 sentences: how the USFS tracks it with yearly Aerial Detection Surveys (ADS) — hand-drawn polygons from aircraft, useful but coarse; why satellites could help fill the gaps.]
+
+[1–2 sentences: why you chose this — the San Juans / southwest Colorado connection, interest in forest health and remote sensing.]
+
+### Research Question
+
+Can MODIS NDVI detect the spruce beetle mortality mapped by USFS aerial surveys, and does the NDVI decline appear before or after aerial detection?
+
+### Data
+
+- **Spruce beetle mortality:** USDA Forest Service Insect and Disease Detection Survey (IDS), Region 2, all years. [# polygons, years 1999–2023]
+- **Vegetation:** MODIS NDVI (MOD13Q1, 250 m) for July 2000–2025, downloaded via NASA's AppEEARS API
+- **Study area:** Divide Ranger District boundary, Rio Grande National Forest (USFS), about 4,090 km²
+
+[1 sentence on what NDVI measures and why July — can reuse wording style from the 416 post.]
+
+### Methods
+
+[Short paragraph or bullets:]
+- [First-detection groups: for each survey year, kept only the area mapped for the first time]
+- [Control area: forest in the district never mapped with spruce beetle]
+- [Compared NDVI in each group to the control each year, relative to the 5 years before detection]
+- [Lined up all groups by "years since first detection" and averaged them (14 groups, 2005–2018)]
+
+The code for this project is available on [GitHub](https://github.com/KaiSkowlund/spruce-beetle-ndvi).
+
+### Where and When the Outbreak Spread
+
+<figure style="text-align: center;">
+  <img
+    src="/img/fig1_first_detection.png"
+    alt="Spruce beetle mortality by first year mapped, Divide Ranger District"
+    width="90%"
+    style="background-color: #fff; padding: 8px; border: 1px solid #ddd; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"
+  />
+  <figcaption style="font-style: italic; font-size: 0.9em; margin-top: 8px; color: #555;">
+    Colors indicate the year spruce beetle mortality was first detected by USFS aerial surveys. Light blue areas were never mapped and serve as the control. Data: USFS Insect and Disease Detection Survey.
+  </figcaption>
+</figure>
+
+[2–3 sentences: ~1,560 km² newly mapped 2005–2018 (~38% of the district), peaking 2011–2012; started in the south and spread north and west over about a decade.]
+
+<figure style="width: 95vw; max-width: 1050px; position: relative; left: 50%; transform: translateX(-50%); text-align: center; margin-top: 20px; margin-bottom: 20px;">
+  <embed
+    type="text/html"
+    src="/img/spruce_beetle_ads_map.html"
+    width="100%"
+    height="700px"
+    style="border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"
+  />
+  <figcaption style="font-style: italic; font-size: 0.9em; margin-top: 8px; color: #555;">
+    Spruce beetle mortality polygons mapped each survey year. Use the slider to move through the years.
+  </figcaption>
+</figure>
+
+### NDVI Drops Before the Survey Plane Sees It
+
+<figure style="text-align: center;">
+  <img
+    src="/img/fig2_ndvi_years_since_detection.png"
+    alt="July NDVI change by years since first aerial detection"
+    width="90%"
+    style="background-color: #fff; padding: 8px; border: 1px solid #ddd; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"
+  />
+  <figcaption style="font-style: italic; font-size: 0.9em; margin-top: 8px; color: #555;">
+    July NDVI change in spruce beetle–mapped stands relative to never-mapped forest, averaged across 14 first-detection groups. Year 0 is the year a stand was first mapped. The shaded band is ± 1 standard error.
+  </figcaption>
+</figure>
+
+[How to read it: 1 sentence on axes.]
+
+[Results, 3 points: decline starts 1–2 years before detection (~−0.01 at year 0); steepest drop in first 3 years (~−0.03); no recovery, ~−0.04 by year 15.]
+
+### Interpretation
+
+[Meaning: satellites track the mortality and may catch it early — connects to the hard-to-see "green attack" stage; dead spruce can stay green for 1–3 years. Possible use as an early warning for where to fly surveys or plan fire-risk work.]
+
+[Why the signal is small: 250 m pixels mix dead and living trees; Ye et al. (2021) found Landsat detects spruce beetle once ~55% of a pixel is gray-stage dead trees.]
+
+[Connect to Rodman et al. (2021): Landsat time series have mapped beetle mortality across the Southern Rockies at 30 m.]
+
+### Limitations
+
+- [ADS polygons are hand-drawn from aircraft, so boundaries and dates are approximate]
+- [250 m MODIS pixels mix dead and living trees]
+- [Control area includes meadow and alpine land, not only healthy spruce-fir]
+- [Fewer groups in later years (14 at year 0, 6 at year 15) make years 10–15 less certain]
+
+### Next Steps
+
+- [30 m Landsat imagery to resolve individual stands]
+- [Test whether outbreak spread follows warm, dry years (Hart et al., 2017)]
+- [Train a model to map mortality pixel by pixel and validate it with ADS]
+
+**Data sources:**
+- USDA Forest Service, Forest Health Protection. Insect and Disease Detection Survey (IDS) data, Region 2, all years. [https://www.fs.usda.gov/science-technology/data-tools-products/fhp-mapping-reporting/detection-surveys](https://www.fs.usda.gov/science-technology/data-tools-products/fhp-mapping-reporting/detection-surveys)
+- Didan, K. (2021). *MODIS/Terra Vegetation Indices 16-Day L3 Global 250m SIN Grid V061* (MOD13Q1). NASA EOSDIS Land Processes DAAC. Accessed via AppEEARS: https://appeears.earthdatacloud.nasa.gov/
+- USDA Forest Service. Ranger District Boundaries, Enterprise Data Warehouse.
+
+**References:**
+
+Hart, S. J., Veblen, T. T., Eisenhart, K. S., Jarvis, D., & Kulakowski, D. (2014). Drought induces spruce beetle (*Dendroctonus rufipennis*) outbreaks across northwestern Colorado. *Ecology*. [add volume/pages + DOI from Google Scholar]
+
+Hart, S. J., Veblen, T. T., Schneider, D., & Molotch, N. P. (2017). Summer and winter drought drive the initiation and spread of spruce beetle outbreak. *Ecology*, 98(10), 2698–2707. [add DOI from Google Scholar]
+
+Rodman, K. C., Andrus, R. A., Butkiewicz, C. L., Chapman, T. B., Gill, N. S., Harvey, B. J., Kulakowski, D., Tutland, N. J., Veblen, T. T., & Hart, S. J. (2021). Effects of bark beetle outbreaks on forest landscape pattern in the Southern Rocky Mountains, U.S.A. *Remote Sensing*, 13(6), 1089. [https://doi.org/10.3390/rs13061089](https://doi.org/10.3390/rs13061089)
+
+Ye, S., Rogan, J., Zhu, Z., Hawbaker, T. J., Hart, S. J., Andrus, R. A., Meddens, A. J. H., Hicke, J. A., Eastman, J. R., & Kulakowski, D. (2021). Detecting subtle change from dense Landsat time series: Case studies of mountain pine beetle and spruce beetle disturbance. *Remote Sensing of Environment*, 263, 112560. [https://doi.org/10.1016/j.rse.2021.112560](https://doi.org/10.1016/j.rse.2021.112560)
 
 
 
