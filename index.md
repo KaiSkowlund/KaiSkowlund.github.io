@@ -287,6 +287,7 @@ From 2005 to 2018, about **1,560 km²** of the Divide Ranger District was newly 
 The x-axis shows  years since a stand was first mapped by the areal survey (year 0 = first mapped), and the y-axis shows how much July NDVI changed in those stands in comparison with control forest, relative to the 5 years before detection.
 
 **Results**
+
 - **Decline starts before detection:** NDVI in mapped stands begins to drop 1-5 years before the survey plane first maps them, reaching about -0.01 by year 0
 - **Steepest drop in first 3 years:** NDVI fall at the highest rate right after detection, reaching about -0.03 by year 3, due to the trees turning grey and loosing needles.
 - **No Recovery:** NDVI stays low and continues to decline, reaching about -0.04 by year 15. The forest show no signs of steady healing or regrowth of spruce trees. 
@@ -294,9 +295,11 @@ The x-axis shows  years since a stand was first mapped by the areal survey (year
 ### Interpretation
 
 **Meaning**
+
 These results indicate that MODIS NDVI can track the same spruce beetle mortality as the US Forest Service. NDVI may also pick up changes in vegetation 1-5 years sooner than the aerial detection. Spruce trees attacked by beetles often keep their green needles for over a year before they fall off, or change colors. This makes the identifying exactly when trees are dying difficult from an aerial perspective, when dead trees and living ones look very similar. Identifying drops in NDVI could help inform the USFS or other agencies when and where to conduct aerial surveys, salvage logging, or plan fire mitigation efforts. The early decline could also partly come from gaps in the ADS as well. Due to the timing of flights, an area that wasn't flown in a year could be mapped later than when the trees actually died. 
 
 **A Small Signal**
+
 The NDVI changes were small, around -0.03 to -0.04. Each 250m pixel covers a relatively large area and mixes trees that are living and dead, along with other vegetation. Even at finer 30m resolution, Ye et al. (2021) found that spruce beetle mortality was only detectable when 55% of the pixel was covered by grey stage dead trees, roughly two years after infestation. At 250m MOTIS resolution, an area would need to have widespread mortality before notably changes a pixels greenness. 
 
 ### Limitations
@@ -320,9 +323,9 @@ The NDVI changes were small, around -0.03 to -0.04. Each 250m pixel covers a rel
 
 **References:**
 
-Hart, S. J., Veblen, T. T., Eisenhart, K. S., Jarvis, D., & Kulakowski, D. (2014). Drought induces spruce beetle (*Dendroctonus rufipennis*) outbreaks across northwestern Colorado. *Ecology*. [add volume/pages + DOI from Google Scholar]
+Hart, S. J., Veblen, T. T., Eisenhart, K. S., Jarvis, D., & Kulakowski, D. (2014). Drought induces spruce beetle (*Dendroctonus rufipennis*) outbreaks across northwestern Colorado. *Ecology*, 95(4), 930–939. [https://doi.org/10.1890/13-0230.1](https://doi.org/10.1890/13-0230.1)
 
-Hart, S. J., Veblen, T. T., Schneider, D., & Molotch, N. P. (2017). Summer and winter drought drive the initiation and spread of spruce beetle outbreak. *Ecology*, 98(10), 2698–2707. [add DOI from Google Scholar]
+Hart, S. J., Veblen, T. T., Schneider, D., & Molotch, N. P. (2017). Summer and winter drought drive the initiation and spread of spruce beetle outbreak. *Ecology*, 98(10), 2698–2707. [https://pubmed.ncbi.nlm.nih.gov/28752623/](https://pubmed.ncbi.nlm.nih.gov/28752623/)
 
 Rodman, K. C., Andrus, R. A., Butkiewicz, C. L., Chapman, T. B., Gill, N. S., Harvey, B. J., Kulakowski, D., Tutland, N. J., Veblen, T. T., & Hart, S. J. (2021). Effects of bark beetle outbreaks on forest landscape pattern in the Southern Rocky Mountains, U.S.A. *Remote Sensing*, 13(6), 1089. [https://doi.org/10.3390/rs13061089](https://doi.org/10.3390/rs13061089)
 
