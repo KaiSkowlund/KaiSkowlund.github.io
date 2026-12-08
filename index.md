@@ -259,8 +259,8 @@ The code for this project is available on [GitHub](https://github.com/KaiSkowlun
   <embed
     type="text/html"
     src="/img/spruce_beetle_ads_map.html"
-    width="100%"
-    height="700px"
+    width="720"
+    height="510"
     style="border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"
   />
   <figcaption style="font-style: italic; font-size: 0.9em; margin-top: 8px; color: #555;">
