@@ -207,15 +207,16 @@ The quick rebound in NDVI most likely reflects grasses, shrubs, and aspen trees 
   
 ---
 
-## Project: Can Satellites See the Spruce Beetle Outbreak?
+## Project: Satellite Detection of Spruce Beetle Mortality in the San Juan Mountains, Colorado
 
 ### Background and Motivation
 
-[2–3 sentences: the spruce beetle outbreak in Colorado's subalpine forests since the early 2000s; drought as the trigger (Hart et al., 2014; Hart et al., 2017).]
+Since the early 200s, spruce beetles (Dendroctonus rufipennis) have killed Engelmann spruce across millions of acres of Colorado's subalpine forests. Previous research from CU Boulder links these outbreaks to drought conditions. Warm and dry conditions stress spruce trees and weaken their resistance to beetle outbreaks (Hart et al., 2014). Both summer drought and low winter snowpack helped spread this outbreak across the Southern Rocky Mountains (Hart et al., 2017).
 
-[2–3 sentences: how the USFS tracks it with yearly Aerial Detection Surveys (ADS) — hand-drawn polygons from aircraft, useful but coarse; why satellites could help fill the gaps.]
+The US Forest Service tracks outbreaks with yearly Aerial Detection Surveys (ADS), where observers in an aircraft sketch polygons around areas of dead trees. These surveys cover huge areas and have been conducted for decades. This technique has been popular in the past, but has some limitations: the polygons are hand drawn approximations, and only trees that are visibly dead, once they have changed color, are recorded. Satellite indices like NDVI are measured consistently and across the whole landscape. Investigating NDVI in areas where spruce beetle mortality is present, could help fill in gaps that the ADS misses. 
 
-[1–2 sentences: why you chose this — the San Juans / southwest Colorado connection, interest in forest health and remote sensing.]
+Growing up in the San Juan Mountains, I was no stranger to beetle-killed forests. I saw the increasingly grey forest along Wolf Creek Pass, and other areas deteriorating first hand. This fueled my interest in forest health and how remote sensing could be used to support land management decisions, so I wanted to test whether satellite data can detect the same mortality the USFS detects through ADS. 
+
 
 ### Research Question
 
@@ -223,23 +224,25 @@ Can MODIS NDVI detect the spruce beetle mortality mapped by USFS aerial surveys,
 
 ### Data
 
-- **Spruce beetle mortality:** USDA Forest Service Insect and Disease Detection Survey (IDS), Region 2, all years. [# polygons, years 1999–2023]
+- **Spruce beetle mortality:** USDA Forest Service Insect and Disease Detection Survey (IDS), Region 2, all years. (1999 - 2023)
 - **Vegetation:** MODIS NDVI (MOD13Q1, 250 m) for July 2000–2025, downloaded via NASA's AppEEARS API
 - **Study area:** Divide Ranger District boundary, Rio Grande National Forest (USFS), about 4,090 km²
 
-[1 sentence on what NDVI measures and why July — can reuse wording style from the 416 post.]
+NDVI (Normalized Difference Vegetation Index) measures how green and photosynthetically active vegetation is, using red and near-infrared light. I used July data because that is when areas in my study area are greenest. In June, dead spruce trees would stick out the most from the rest of the forest. 
+
 
 ### Methods
 
-[Short paragraph or bullets:]
-- [First-detection groups: for each survey year, kept only the area mapped for the first time]
-- [Control area: forest in the district never mapped with spruce beetle]
-- [Compared NDVI in each group to the control each year, relative to the 5 years before detection]
-- [Lined up all groups by "years since first detection" and averaged them (14 groups, 2005–2018)]
+- **Spruce beetle polygons:** loaded only spruce beetle mortality polygons from the USFS Region 2 geodatabase then clipped to the Divide Ranger District.
+- **Annual NDVI:** stacked 78 MODIS images with a for loop and averaged them into one NDVI map per year from 200 - 2025. 
+- **First-detection groups:** for each survey year, I kept the newly mapped area, because some areas were remapped over time. Each group is labeled with the year spruce was first detected there. I used the 14 groups (2005 - 2018) that were at least 1 km^2, so I had enough NDVI data.
+- **Control area:** the part of the district that never was mapped with spruce beetle mortality. Derived by subtracting all mapped areas from the district boundary.
+- **Comparison to control:** for each group, calculated mean July NDVI every year, then subtracted the control's mean NDVI for the same year. This removes year-to-year changes that affect the whole district, like a dry summer. 
+- **Pre-detection baseline:** forest in naturally greener than the mixed control area, so for each group I subtracted its average difference from the 5 years before it was mapped. A value of 0 means no change from pre detection. 
+- **Years since detection:** re-labeled each year relative to when the group was first mapped (year 0 = first mapped, -5 = five years before detection, +15 = fifteen years after), then averaged all groups, with a ± 1 standard error band to show uncertainty. 
 
-The code for this project is available on [GitHub](https://github.com/KaiSkowlund/spruce-beetle-ndvi).
 
-### Where and When the Outbreak Spread
+### Location and Timing of Spruce Beetle Outbreak 
 
 <figure style="text-align: center;">
   <img
@@ -253,7 +256,7 @@ The code for this project is available on [GitHub](https://github.com/KaiSkowlun
   </figcaption>
 </figure>
 
-[2–3 sentences: ~1,560 km² newly mapped 2005–2018 (~38% of the district), peaking 2011–2012; started in the south and spread north and west over about a decade.]
+From 2005 to 2018, about **1,560 km²** of the Divide Ranger District was newly mapped with spruce beetle mortality, roughly 40% of the district. New occurrences of mortality peaked in 2011 and 2012. The outbreak started along the southern edge of the district, and expanded outwards in all directions in about a decade. After 2018, very few new areas of beetle mortality were mapped, likely because all the spruce in the area had died. 
 
 <figure style="width: 95vw; max-width: 1050px; position: relative; left: 50%; transform: translateX(-50%); text-align: center; margin-top: 20px; margin-bottom: 20px;">
   <embed
@@ -268,8 +271,7 @@ The code for this project is available on [GitHub](https://github.com/KaiSkowlun
   </figcaption>
 </figure>
 
-### NDVI Drops Before the Survey Plane Sees It
-
+### NDVI Change Before and After Areal Detection 
 <figure style="text-align: center;">
   <img
     src="/img/fig2_ndvi_years_since_detection.png"
@@ -282,30 +284,34 @@ The code for this project is available on [GitHub](https://github.com/KaiSkowlun
   </figcaption>
 </figure>
 
-[How to read it: 1 sentence on axes.]
+The x-axis shows  years since a stand was first mapped by the areal survey (year 0 = first mapped), and the y-axis shows how much July NDVI changed in those stands in comparison with control forest, relative to the 5 years before detection.
 
-[Results, 3 points: decline starts 1–2 years before detection (~−0.01 at year 0); steepest drop in first 3 years (~−0.03); no recovery, ~−0.04 by year 15.]
+**Results**
+- **Decline starts before detection:** NDVI in mapped stands begins to drop 1-5 years before the survey plane first maps them, reaching about -0.01 by year 0
+- **Steepest drop in first 3 years:** NDVI fall at the highest rate right after detection, reaching about -0.03 by year 3, due to the trees turning grey and loosing needles.
+- **No Recovery:** NDVI stays low and continues to decline, reaching about -0.04 by year 15. The forest show no signs of steady healing or regrowth of spruce trees. 
 
 ### Interpretation
 
-[Meaning: satellites track the mortality and may catch it early — connects to the hard-to-see "green attack" stage; dead spruce can stay green for 1–3 years. Possible use as an early warning for where to fly surveys or plan fire-risk work.]
+**Meaning**
+These results indicate that MODIS NDVI can track the same spruce beetle mortality as the US Forest Service. NDVI may also pick up changes in vegetation 1-5 years sooner than the aerial detection. Spruce trees attacked by beetles often keep their green needles for over a year before they fall off, or change colors. This makes the identifying exactly when trees are dying difficult from an aerial perspective, when dead trees and living ones look very similar. Identifying drops in NDVI could help inform the USFS or other agencies when and where to conduct aerial surveys, salvage logging, or plan fire mitigation efforts. The early decline could also partly come from gaps in the ADS as well. Due to the timing of flights, an area that wasn't flown in a year could be mapped later than when the trees actually died. 
 
-[Why the signal is small: 250 m pixels mix dead and living trees; Ye et al. (2021) found Landsat detects spruce beetle once ~55% of a pixel is gray-stage dead trees.]
-
-[Connect to Rodman et al. (2021): Landsat time series have mapped beetle mortality across the Southern Rockies at 30 m.]
+**A Small Signal**
+The NDVI changes were small, around -0.03 to -0.04. Each 250m pixel covers a relatively large area and mixes trees that are living and dead, along with other vegetation. Even at finer 30m resolution, Ye et al. (2021) found that spruce beetle mortality was only detectable when 55% of the pixel was covered by grey stage dead trees, roughly two years after infestation. At 250m MOTIS resolution, an area would need to have widespread mortality before notably changes a pixels greenness. 
 
 ### Limitations
 
-- [ADS polygons are hand-drawn from aircraft, so boundaries and dates are approximate]
-- [250 m MODIS pixels mix dead and living trees]
-- [Control area includes meadow and alpine land, not only healthy spruce-fir]
-- [Fewer groups in later years (14 at year 0, 6 at year 15) make years 10–15 less certain]
+- **Approximate survey data:** ADS polygons are hand-drawn by observers in aircraft, so their boundaries are approximate, and areas not flown in a given year may be mapped later than when the trees actually died.
+- **Coarse pixels:** 250 m MODIS pixels mix dead spruce with living trees and other vegetation, which weakens the NDVI signal and hides small patches of mortality.
+- **Mixed control area:** the control includes meadows, alpine areas, and other forest types, not only healthy spruce-fir forest. The pre-detection baseline accounts for this difference in greenness, but a spruce-fir mask (such as LANDFIRE vegetation type) would give a fairer comparison.
+- **Fewer groups in later years:** recently mapped stands haven't had 15 years to track yet, so fewer groups contribute to the later years (14 at year 0, 6 at year 15). Results for years 10–15 are less certain.
 
 ### Next Steps
 
-- [30 m Landsat imagery to resolve individual stands]
-- [Test whether outbreak spread follows warm, dry years (Hart et al., 2017)]
-- [Train a model to map mortality pixel by pixel and validate it with ADS]
+- **Higher-resolution imagery:** repeat the analysis with 30 m Landsat imagery to see mortality at the scale of individual stands
+- **Climate connection:** compare the area newly mapped each year with summer temperature, drought, and snowpack to test whether outbreaks are impacted by warm and dry years
+- **Mapping mortality with machine learning:** train a model (random forest) on NDVI trends to predict beetle-killed areas pixel by pixel, then check its accuracy against the ADS polygons.
+
 
 **Data sources:**
 - USDA Forest Service, Forest Health Protection. Insect and Disease Detection Survey (IDS) data, Region 2, all years. [https://www.fs.usda.gov/science-technology/data-tools-products/fhp-mapping-reporting/detection-surveys](https://www.fs.usda.gov/science-technology/data-tools-products/fhp-mapping-reporting/detection-surveys)
