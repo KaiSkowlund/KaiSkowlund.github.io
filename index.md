@@ -234,7 +234,7 @@ NDVI (Normalized Difference Vegetation Index) measures how green and photosynthe
 ### Methods
 
 - **Spruce beetle polygons:** loaded only spruce beetle mortality polygons from the USFS Region 2 geodatabase then clipped to the Divide Ranger District.
-- **Annual NDVI:** stacked 78 MODIS images with a for loop and averaged them into one NDVI map per year from 200 - 2025. 
+- **Annual NDVI:** stacked 78 MODIS images with a for loop and averaged them into one NDVI map per year from 2000 - 2025. 
 - **First-detection groups:** for each survey year, I kept the newly mapped area, because some areas were remapped over time. Each group is labeled with the year spruce was first detected there. I used the 14 groups (2005 - 2018) that were at least 1 km^2, so I had enough NDVI data.
 - **Control area:** the part of the district that never was mapped with spruce beetle mortality. Derived by subtracting all mapped areas from the district boundary.
 - **Comparison to control:** for each group, calculated mean July NDVI every year, then subtracted the control's mean NDVI for the same year. This removes year-to-year changes that affect the whole district, like a dry summer. 
